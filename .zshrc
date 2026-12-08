@@ -193,9 +193,9 @@ alias tgz='tar -czf'                    # Create gzipped tar
 alias tgx='tar -xzf'                    # Extract gzipped tar
 alias tbz='tar -cjf'                    # Create bzipped tar
 alias tbx='tar -xjf'                    # Extract bzipped tar
+
 # ===== POWER USER FUNCTIONS =====
-alias vf='code ~/CODEWITHVENKY/C++/codeforces/'
-alias cf='vim ~/CODEWITHVENKY/C++/codeforces/'
+
 # Create directory and enter it (common workflow)
 mkcd() {
     mkdir -p "$1" && cd "$1"
@@ -251,34 +251,3 @@ if command -v fzf > /dev/null 2>&1; then
     alias fcd='cd $(find . -type d | fzf)'
 fi
 
-export PATH=$PATH:~/.local/bin
-
-# pnpm
-export PNPM_HOME="/home/venky/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-export QT_QPA_PLATFORMTHEME=qt6ct
-export PATH=$PATH:$HOME/go/bin
-export PATH=$PATH:/snap/bin
-
-# bun completions
-[ -s "/home/venky/.bun/_bun" ] && source "/home/venky/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-export ANDROID_HOME=$HOME/Android/Sdk
-export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
-
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/home/venky/google-cloud-sdk/path.zsh.inc' ]; then . '/home/venky/google-cloud-sdk/path.zsh.inc'; fi
-
-# The next line enables shell command completion for gcloud.
-if [ -f '/home/venky/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/venky/google-cloud-sdk/completion.zsh.inc'; fi

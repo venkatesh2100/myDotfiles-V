@@ -1,267 +1,357 @@
+/* ============================================================
+   WAYBAR — Aether Dark  |  Crisp · Modern · Feature-Rich
+   GTK3 CSS — only valid properties used
+   ============================================================ */
+
 * {
-    border: none;
-    border-radius: 0;
-    font-family: JetBrainsMono Nerd Font, monospace;
-    font-size: 14px;
-    min-height: 0px;
+  font-family: "JetBrainsMono Nerd Font", "CaskaydiaCove Nerd Font Mono", monospace;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
 }
 
 window#waybar {
-    background: transparent;
+  background: transparent;
+  color: #cdd6f4;
 }
 
-window#waybar.hidden {
-    opacity: 0.2;
+.modules-left,
+.modules-center,
+.modules-right {
+  background: rgba(17, 17, 27, 0.72);
+  border: 1px solid rgba(137, 180, 250, 0.10);
+  border-radius: 14px;
+  padding: 2px 8px;
+  margin: 0;
 }
 
+/* ── Shared padding & color ───────────────────────────────── */
+#custom-launcher,
+#custom-power,
+#custom-updates,
+#custom-mic,
+#custom-spotify,
+#custom-cava,
+#custom-recorder,
+#custom-stats-toggle,
+#custom-sysinfo,
+#custom-netspeed,
+#workspaces,
+#window,
+#clock,
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#tray {
+  padding: 5px 12px;
+  color: #bac2de;
+}
+
+/* ── Hover states ─────────────────────────────────────────── */
+#custom-launcher:hover,
+#custom-power:hover,
+#custom-updates:hover,
+#custom-mic:hover,
+#custom-spotify:hover,
+#custom-recorder:hover,
+#custom-stats-toggle:hover,
+#custom-netspeed:hover,
+#custom-sysinfo:hover,
+#network:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover,
+#clock:hover {
+  color: #cdd6f4;
+  background: rgba(137, 180, 250, 0.10);
+  border-radius: 10px;
+}
+
+/* ── Launcher ─────────────────────────────────────────────── */
+#custom-launcher {
+  font-size: 18px;
+  color: #89b4fa;
+  padding: 4px 14px 4px 10px;
+  margin-right: 2px;
+}
+
+#custom-launcher:hover {
+  color: #b4d0ff;
+  background: rgba(137, 180, 250, 0.12);
+  border-radius: 10px;
+}
+
+/* ── Workspaces ───────────────────────────────────────────── */
+#workspaces {
+  padding: 2px 4px;
+}
 
 #workspaces button {
-    box-shadow: none;
-    text-shadow: none;
-    padding: 0px;
-    border-radius: 9px;
-    margin-top: 3px;
-    margin-bottom: 3px;
-    margin-left: 0px;
-    padding-left: 3px;
-    padding-right: 3px;
-    margin-right: 0px;
-    color: #cdd6f4;
-    animation: ws_normal 20s ease-in-out 1;
-}
-/* @define-color bar-bg rgba(0, 0, 0, 0);
-
-@define-color main-bg #11111b;
-@define-color main-fg #cdd6f4;
-
-@define-color wb-act-bg #a6adc8;
-@define-color wb-act-fg #313244;
-
-@define-color wb-hvr-bg #f5c2e7;
-@define-color wb-hvr-fg #313244; */
-
-#workspaces button.active {
-    background: #a6adc8;
-    color: #313244;
-    margin-left: 3px;
-    padding-left: 12px;
-    padding-right: 12px;
-    margin-right: 3px;
-    animation: ws_active 20s ease-in-out 1;
-    transition: all 0.4s cubic-bezier(.55, -0.68, .48, 1.682);
+  padding: 4px 11px;
+  background: transparent;
+  color: rgba(186, 194, 222, 0.40);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 #workspaces button:hover {
-    background:#f5c2e7 ;
-    color: #313244;
-    animation: ws_hover 20s ease-in-out 1;
-    transition: all 0.3s cubic-bezier(.55, -0.68, .48, 1.682);
+  background: rgba(137, 180, 250, 0.10);
+  color: #cdd6f4;
 }
 
-#custom-updates {
-    padding-left: 10px;
-    padding-right: 10px;
-    border-radius: 5px 20px 5px 20px;
-    border: solid 3px;
-    border-color: #484a4a;
-    transition: background 0.3s ease,
-	border-radius 0.3s ease;
-    color: #ffffff;
-    background: #0f1c17;
+#workspaces button.active {
+  background: rgba(137, 180, 250, 0.18);
+  color: #89b4fa;
+  font-weight: 700;
 }
 
-#custom-updates:hover {
-	border-radius: 20px 5px 20px 5px;
-	background: #484a4a;
+#workspaces button.urgent {
+  background: rgba(243, 139, 168, 0.18);
+  color: #f38ba8;
 }
 
+#workspaces button.empty {
+  color: rgba(186, 194, 222, 0.22);
+}
+
+/* ── Window title ─────────────────────────────────────────── */
+#window {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(186, 194, 222, 0.60);
+  padding: 5px 8px;
+}
+
+/* ── Cava ─────────────────────────────────────────────────── */
+#custom-cava {
+  font-size: 12px;
+  color: rgba(137, 180, 250, 0.65);
+  padding: 5px 10px;
+}
+
+/* ── Clock ────────────────────────────────────────────────── */
+#clock {
+  font-size: 14px;
+  font-weight: 600;
+  color: #cdd6f4;
+  padding: 5px 18px;
+}
+
+/* ── Spotify ──────────────────────────────────────────────── */
 #custom-spotify {
-	margin-left: 8px;
-	padding-left: 10px;
-    padding-right: 10px;
-    border-radius: 5px 20px 5px 20px;
-    border: solid 3px;
-    border-color: #484a4a;
-    transition: background 0.3s ease-in-out,
-	border-radius 0.3s ease-in-out;
-    color: #ffffff;
-    background: #0f1c17;
+  color: #a6e3a1;
+  font-size: 13px;
 }
 
 #custom-spotify:hover {
-	border-radius: 20px 5px 20px 5px;
-	background: #484a4a;
+  color: #cdd6f4;
+  background: rgba(166, 227, 161, 0.10);
+  border-radius: 10px;
 }
 
-
-#clock {
-    padding-left: 16px;
-    padding-right: 16px;
-    border-radius: 5px 5px 20px 20px;
-    border: solid 3px;
-    border-color: #484a4a;
-    transition: background 0.3s ease,
-	border-radius 0.3s ease;
-    color: #ffffff;
-    background: #0f1c17;
+/* ── Stats toggle arrow button ────────────────────────────── */
+#custom-stats-toggle {
+  font-size: 13px;
+  color: rgba(137, 180, 250, 0.55);
+  padding: 5px 6px;
+  margin-right: 0;
+  transition: all 0.2s ease;
 }
 
-#clock:hover {
-	border-radius: 20px 20px 5px 5px;
-	background: #484a4a;
+#custom-stats-toggle:hover {
+  color: #89b4fa;
+  background: rgba(137, 180, 250, 0.12);
+  border-radius: 10px;
 }
 
-#custom-cava {
-	margin-left: 8px;
+/* Expanded state — arrow points left (◀) */
+#custom-stats-toggle.expanded {
+  color: #89b4fa;
 }
 
+/* ── Sysinfo (CPU + RAM) ──────────────────────────────────── */
+#custom-sysinfo {
+  font-size: 13px;
+  color: #cba6f7;
+  padding: 5px 10px;
+  /* Hidden by default — shown via script class toggle */
+}
+
+#custom-sysinfo.hidden {
+  /* Use min-width trick: waybar hides empty output automatically.
+     The script outputs "" when collapsed, so no extra CSS needed. */
+}
+
+/* CPU warning colours */
+#custom-sysinfo.cpu-high {
+  color: #f9e2af;
+}
+
+#custom-sysinfo.cpu-critical {
+  color: #f38ba8;
+  animation: stat-blink 1.2s ease-in-out infinite;
+}
+
+/* ── Net speed ────────────────────────────────────────────── */
+#custom-netspeed {
+  font-size: 13px;
+  color: #89dceb;
+  padding: 5px 10px;
+}
+
+/* ── Network ──────────────────────────────────────────────── */
 #network {
-	margin-right: 8px;
-	padding-right: 15px;
-	padding-left: 15px;
-	border-radius: 20px 5px 20px 5px;
-    border: solid 3px;
-    border-color: #484a4a;
-    transition: background 0.3s ease,
-	border-radius 0.3s ease;
-    color: #ffffff;
-    background: #0f1c17;
+  font-size: 13px;
 }
 
-
-#network:hover {
-	border-radius: 5px 20px 5px 20px;
-	background: #484a4a;
+#network.wifi {
+  color: #89dceb;
 }
 
+#network.ethernet {
+  color: #a6e3a1;
+}
+
+#network.disconnected {
+  color: rgba(243, 139, 168, 0.80);
+}
+
+/* ── PulseAudio ───────────────────────────────────────────── */
 #pulseaudio {
-    margin-right: 8px;
-    border-radius: 20px 5px 20px 5px;
-    padding-left: 0px;
-    padding-right: 0px;
-    border: solid 3px;
-    border-color: #484a4a;
-    transition: background 0.3s ease,
-	border-radius 0.3s ease;
-    color: #ffffff;
-    background: #0f1c17;
+  font-size: 13px;
+  color: #89b4fa;
 }
 
-#pulseaudio:hover {
-	border-radius: 5px 20px 5px 20px;
-	background: #484a4a;
+#pulseaudio.muted {
+  color: rgba(243, 139, 168, 0.70);
 }
 
+#pulseaudio.bluetooth {
+  color: #89b4fa;
+}
+
+/* ── Backlight ────────────────────────────────────────────── */
 #backlight {
-    margin-right: 8px;
-    padding-left: 10px;
-    padding-right: 10px;
-    border-radius: 20px 5px 20px 5px;
-    border: solid 3px;
-    border-color: #484a4a;
-    transition: background 0.3s ease,
-	border-radius 0.3s ease;
-    color: #ffffff;
-    background: #0f1c17;
+  font-size: 13px;
+  color: #89b4fa;
 }
 
-#backlight:hover {
-	border-radius: 5px 20px 5px 20px;
-	background: #484a4a;
-}
-
-
+/* ── Battery ──────────────────────────────────────────────── */
 #battery {
-    margin-right: 8px;
-    padding-left: 1px;
-    padding-right: 1px;
-    border-radius: 20px 5px 20px 5px;
-    border: solid 3px;
-    border-color: #484a4a;
-    transition: background 0.3s ease,
-	border-radius 0.3s ease;
-    color: #ffffff;
-    background: #0f1c17;
+  font-size: 13px;
+  color: #a6e3a1;
 }
 
-#battery:hover {
-	border-radius: 5px 20px 5px 20px;
-	background: #484a4a;
+#battery.good {
+  color: #a6e3a1;
 }
 
 #battery.charging {
-    color: #ffffff;
-	padding-right: 9px;
-	padding-left: 9px;
-    /*background-color: #26A65B;*/
-    background-color: #0f1c17;
-    border: solid 3px;
-    border-color: #484a4a;
+  color: #a6e3a1;
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+#battery.plugged {
+  color: #89b4fa;
 }
 
 #battery.warning:not(.charging) {
-    background-color: #0f1c17;
-    color: #ff0000;
-    border-color: #ff0000;
+  color: #f9e2af;
 }
 
 #battery.critical:not(.charging) {
-    background-color: #0f1c17;
-    color: #ffffff;
-    border-color: #ad2626;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+  color: #f38ba8;
+  animation: battery-blink 1.0s ease-in-out infinite;
 }
 
-#tooltip {
-    background-color: #181818;
-}
-#tray {
-    padding-left: 16px;
-    padding-right: 16px;
-	margin-right: 8px;
-    border-radius: 20px 10px 10px 5px;
-    border: solid 3px;
-    border-color: #484a4a;
-    transition: background 0.3s ease,
-	border-radius 0.3s ease;
-    color: #ff5555;
-    background: #484a4b;
-}
-/*  #tray.has-icons { */
-/*     max-width: 200px; */
-/*     opacity: 1; */
-/* }  */
-
-#tray:hover {
-	border-radius: 5px 20px 5px 20px;
-	background: #484a4a;
+@keyframes battery-blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.35; }
+  100% { opacity: 1; }
 }
 
+@keyframes pulse-green {
+  0%   { color: #a6e3a1; }
+  50%  { color: #cdd6f4; }
+  100% { color: #a6e3a1; }
+}
+
+@keyframes stat-blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* ── Updates ──────────────────────────────────────────────── */
+#custom-updates {
+  font-size: 13px;
+  color: #89b4fa;
+}
+
+/* ── Mic ──────────────────────────────────────────────────── */
+#custom-mic {
+  font-size: 14px;
+  color: #cba6f7;
+}
+
+/* ── Recorder ─────────────────────────────────────────────── */
 #custom-recorder {
-	padding-left: 10px;
-	padding-right: 15px;
-	border-radius: 20px 20px 20px 20px;
-	border: solid 3px;
-	border-color: #484a4a;
-    color: #ffffff;
-    background: #0f1c17;
+  color: #f38ba8;
+  font-size: 13px;
 }
 
-#custom-recorder.recording {
-	animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+@keyframes record-pulse {
+  0%   { color: #f38ba8; }
+  50%  { color: rgba(243, 139, 168, 0.40); }
+  100% { color: #f38ba8; }
 }
 
-@keyframes blink {
-    to {
-        background-color: #eb4034;
-        color: #484a4a;
-    }
+/* ── Tray ─────────────────────────────────────────────────── */
+#tray {
+  padding: 4px 10px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+  opacity: 0.55;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  color: #f9e2af;
+}
+
+/* ── Power ────────────────────────────────────────────────── */
+#custom-power {
+  font-size: 16px;
+  color: rgba(243, 139, 168, 0.65);
+  padding: 4px 10px 4px 12px;
+  margin-left: 2px;
+}
+
+#custom-power:hover {
+  color: #f38ba8;
+  background: rgba(243, 139, 168, 0.12);
+  border-radius: 10px;
+}
+
+/* ── Tooltip ──────────────────────────────────────────────── */
+tooltip {
+  background: rgba(17, 17, 27, 0.95);
+  border: 1px solid rgba(137, 180, 250, 0.18);
+  border-radius: 12px;
+  color: #cdd6f4;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+tooltip label {
+  color: #cdd6f4;
 }

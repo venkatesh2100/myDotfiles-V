@@ -1,0 +1,218 @@
+{
+  "margin": "8 16 0 16",
+  "modules-left": [
+    "custom/launcher",
+    "hyprland/workspaces",
+    "hyprland/window",
+    "custom/cava"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "custom/spotify",
+   "custom/privacy-dots",
+    "network",
+    "pulseaudio",
+    "backlight",
+    "battery",
+    "custom/recorder",
+    "tray",
+    "custom/power"
+  ],
+
+  //***************************
+  //*  Modules configuration  *
+  //***************************
+    "custom/privacy-dots": {
+        "exec": "~/myDotfiles-V/scripts/privacy_dots.sh", // or if installed from AUR: "exec": "privacy-dots",
+        "return-type": "json",
+        "interval": 3,
+        "format": "{text}",
+        "tooltip": true,
+        "escape": false,
+        "markup": "pango"
+    },
+  "custom/launcher": {
+    "format": "󱄅",
+    "on-click": "rofi -show drun",
+    "tooltip": false
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "on-click": "wlogout",
+    "tooltip": false
+  },
+
+  "custom/updates": {
+    "format": "󰚰  {}",
+    "interval": 7200,
+    "exec": "checkupdates 2>/dev/null | wc -l || echo 0",
+    "on-click": "dolphin",
+    "signal": 8,
+    "tooltip": true,
+    "tooltip-format": "System updates available"
+  },
+
+  "custom/mic": {
+    "format": "{}",
+    "interval": 1,
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+    "exec": "~/myDotfiles-v/scripts/mic.sh",
+    "tooltip": false
+  },
+
+  "custom/spotify": {
+    "format": "󰓇  {}",
+    "interval": 3,
+    "max-length": 32,
+    "on-click": "flatpak run com.spotify.Client",
+    "exec": "~/.config/waybar/scripts/spotify.sh",
+    "tooltip": true
+  },
+
+  "custom/cava": {
+    "format": "{}",
+    "exec": "~/.config/waybar/scripts/cava.sh",
+    "tooltip": false
+  },
+
+  "hyprland/workspaces": {
+    "disable-scroll": false,
+    "all-outputs": true,
+    "active-only": false,
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace -1",
+    "on-scroll-down": "hyprctl dispatch workspace +1",
+    "format": "{icon}",
+    "format-icons": {
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
+      "7": "七",
+      "8": "八",
+      "9": "九",
+      "urgent": "",
+      "default": "●"
+    },
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    }
+  },
+
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 40,
+    "separate-outputs": true,
+    "rewrite": {
+      "(.*) — Mozilla Firefox": "󰈹  $1",
+      "(.*) - fish": "  $1",
+      "(.*) - zsh": "  $1",
+      "(.*)Dolphin": "󰉋  Files",
+      "": ""
+    }
+  },
+
+  "clock": {
+    "timezone": "Asia/Kolkata",
+    "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+    "format": "  {:%a %d %b   %H:%M}",
+    "format-alt": "  {:%d/%m/%Y}",
+    "calendar": {
+      "mode": "month",
+      "on-scroll": 1,
+      "on-click-right": "mode",
+      "format": {
+        "months": "<span color='#cdd6f4'><b>{}</b></span>",
+        "days": "<span color='#cdd6f4'><b>{}</b></span>",
+        "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
+        "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+
+  "network": {
+    "interval": 5,
+    "format-wifi": "󰤨  {essid}",
+    "format-ethernet": "󰈁  Wired",
+    "format-disconnected": "󰤭  No Signal",
+    "tooltip-format": "󰤨 {essid}\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}\n󰩟 {ipaddr}",
+    "on-click": "~/myDotfiles-V/scripts/nmtui.sh",
+    "max-length": 20
+  },
+
+  "pulseaudio": {
+    "reverse-scrolling": 1,
+    "format": "{icon}  {volume}%",
+    "format-bluetooth": "󰂰  {volume}%",
+    "format-bluetooth-muted": "󰂲  Muted",
+    "format-muted": "󰖁  Muted",
+    "format-source": "󰍬  {volume}%",
+    "format-source-muted": "󰍭  Muted",
+    "format-icons": {
+      "headphone": "󰋋",
+      "headset": "󰋎",
+      "phone": "󰄜",
+      "portable": "󰄜",
+      "car": "󰄋",
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "on-click": "pavucontrol",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "tooltip-format": "{desc}\nVolume: {volume}%",
+    "min-length": 10
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon}  {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-",
+    "min-length": 6,
+    "smooth-scrolling-threshold": 1
+  },
+
+  "battery": {
+    "states": {
+      "good": 90,
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-plugged": "󰚥  {capacity}%",
+    "format-alt": "{icon}  {time}",
+    "format-full": "󰁹  Full",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "{capacity}%  ·  {timeTo}"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 6,
+    "show-passive-items": true
+  },
+
+  "custom/recorder": {
+    "exec": "~/.config/waybar/scripts/record-status.sh",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/toggle-record.sh",
+    "return-type": "json",
+    "tooltip": true
+  }
+}
+
