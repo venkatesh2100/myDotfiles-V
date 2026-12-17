@@ -11,7 +11,10 @@
   ],
   "modules-right": [
     "custom/spotify",
-   "custom/privacy-dots",
+    "custom/privacy-dots",
+    "custom/stats-toggle",
+    "custom/sysinfo",
+    "custom/netspeed",
     "network",
     "pulseaudio",
     "backlight",
@@ -24,15 +27,48 @@
   //***************************
   //*  Modules configuration  *
   //***************************
-    "custom/privacy-dots": {
-        "exec": "~/myDotfiles-V/scripts/privacy_dots.sh", // or if installed from AUR: "exec": "privacy-dots",
-        "return-type": "json",
-        "interval": 3,
-        "format": "{text}",
-        "tooltip": true,
-        "escape": false,
-        "markup": "pango"
-    },
+
+  // ── Arrow toggle button (expand/collapse stats) ──────────────
+  "custom/stats-toggle": {
+    "format": "{}",
+    "exec": "echo '{\"text\": \"󰁌\", \"tooltip\": \"Toggle system stats\", \"class\": \"collapsed\"}'",
+    "return-type": "json",
+    "interval": "once",
+    "on-click": "~/.config/waybar/scripts/toggle-stats.sh",
+    "signal": 9,
+    "tooltip": true
+  },
+
+  // ── CPU & RAM usage (hidden by default, shown when expanded) ─
+  "custom/sysinfo": {
+    "exec": "~/.config/waybar/scripts/sysinfo.sh",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}",
+    "tooltip": true,
+    "signal": 9
+  },
+
+  // ── Network speed (hidden by default, shown when expanded) ───
+  "custom/netspeed": {
+    "exec": "~/.config/waybar/scripts/netspeed.sh",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}",
+    "tooltip": true,
+    "signal": 9
+  },
+
+  "custom/privacy-dots": {
+    "exec": "~/myDotfiles-V/scripts/privacy_dots.sh",
+    "return-type": "json",
+    "interval": 3,
+    "format": "{text}",
+    "tooltip": true,
+    "escape": false,
+    "markup": "pango"
+  },
+
   "custom/launcher": {
     "format": "󱄅",
     "on-click": "rofi -show drun",
@@ -134,7 +170,7 @@
         "months": "<span color='#cdd6f4'><b>{}</b></span>",
         "days": "<span color='#cdd6f4'><b>{}</b></span>",
         "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
-        "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+        "today": "<span color='#f38ba8'><b><u>{}</u}</b></span>"
       }
     },
     "actions": {
@@ -215,4 +251,3 @@
     "tooltip": true
   }
 }
-
